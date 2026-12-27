@@ -92,7 +92,7 @@ export function DonateClient({ donationInfo }) {
             </div>
 
             {!hasUpi && !hasBankDetails && !info.qrImageUrl ? (
-              <div className="mt-6 rounded-2xl border border-cream-50/15 bg-cream-50/8 p-5 text-sm leading-relaxed text-cream-100/85">
+              <div className="mt-6 rounded-2xl border border-cream-50/15 bg-cream-50/10 p-5 text-sm leading-relaxed text-cream-100/85">
                 Official bank and UPI payment details are being finalized by the foundation administrator. Please submit the pledge / donation enquiry form alongside to receive verified payment details directly from our team.
               </div>
             ) : (

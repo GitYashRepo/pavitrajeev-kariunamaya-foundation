@@ -103,7 +103,7 @@ export function HomeClient({
         </motion.div>
 
         {/* Warm cinematic scrim */}
-        <div className="absolute inset-0 bg-gradient-to-t from-forest-900/92 via-forest-900/50 to-charcoal-900/40" />
+        <div className="absolute inset-0 bg-gradient-to-t from-forest-900/95 via-forest-900/50 to-charcoal-900/40" />
         <div className="absolute inset-0 bg-gradient-to-r from-forest-900/80 via-forest-900/35 to-transparent" />
 
         <div className="editorial-container relative z-10">
@@ -274,7 +274,7 @@ export function HomeClient({
               {(impactStats.length ? impactStats : []).map((stat) => (
                 <StaggerItem
                   key={stat.key}
-                  className="rounded-3xl border border-cream-50/12 bg-cream-50/6 p-6 backdrop-blur-sm transition hover:bg-cream-50/10"
+                  className="rounded-3xl border border-cream-50/15 bg-cream-50/5 p-6 backdrop-blur-sm transition hover:bg-cream-50/10"
                 >
                   <p className="font-display text-3xl font-semibold text-cream-50 sm:text-4xl">
                     <AnimatedNumber value={stat.value} suffix={stat.value ? stat.suffix || '+' : ''} />
@@ -321,7 +321,7 @@ export function HomeClient({
                         loading="lazy"
                         className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                       />
-                      <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-50/92 text-forest-800 shadow-soft backdrop-blur">
+                      <div className="absolute left-4 top-4 flex h-11 w-11 items-center justify-center rounded-2xl bg-cream-50/90 text-forest-800 shadow-soft backdrop-blur">
                         <WorkIcon name={pillar.iconKey} className="h-5 w-5" />
                       </div>
                     </div>
@@ -465,7 +465,7 @@ export function HomeClient({
               <StaggerItem>
                 <Link
                   href="/donate"
-                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/6 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-terracotta-400/60 hover:bg-cream-50/10"
+                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/5 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-terracotta-400/60 hover:bg-cream-50/10"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-terracotta-500 text-cream-50">
                     <Heart className="h-5 w-5 fill-current" />
@@ -483,7 +483,7 @@ export function HomeClient({
               <StaggerItem>
                 <Link
                   href="/volunteer"
-                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/6 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-forest-300/60 hover:bg-cream-50/10"
+                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/5 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-forest-300/60 hover:bg-cream-50/10"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-forest-600 text-cream-50">
                     <Users className="h-5 w-5" />
@@ -501,7 +501,7 @@ export function HomeClient({
               <StaggerItem>
                 <Link
                   href="/donate#sponsor"
-                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/6 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-terracotta-400/60 hover:bg-cream-50/10"
+                  className="group flex h-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/5 p-7 backdrop-blur-sm transition hover:-translate-y-1 hover:border-terracotta-400/60 hover:bg-cream-50/10"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-100 text-forest-800">
                     <HandHeart className="h-5 w-5" />
@@ -520,7 +520,7 @@ export function HomeClient({
                 <button
                   type="button"
                   onClick={handleShareMission}
-                  className="group flex h-full w-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/6 p-7 text-left backdrop-blur-sm transition hover:-translate-y-1 hover:border-cream-50/40 hover:bg-cream-50/10"
+                  className="group flex h-full w-full flex-col rounded-3xl border border-cream-50/15 bg-cream-50/5 p-7 text-left backdrop-blur-sm transition hover:-translate-y-1 hover:border-cream-50/40 hover:bg-cream-50/10"
                 >
                   <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-cream-50/15 text-cream-50">
                     <Share2 className="h-5 w-5" />
