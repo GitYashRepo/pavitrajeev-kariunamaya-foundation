@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { categorySchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import GalleryCategory from '@/models/GalleryCategory';
 
 export async function PUT(request, context) {
@@ -40,6 +41,7 @@ export async function PUT(request, context) {
       summary: `Updated category "${category.name}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.CATEGORIES]);
     return NextResponse.json({ category });
   } catch (err) {
     console.error('PUT /api/admin/categories/[id] error:', err);
@@ -69,6 +71,7 @@ export async function DELETE(request, context) {
       summary: `Deleted category "${deleted.name}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.CATEGORIES]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/admin/categories/[id] error:', err);

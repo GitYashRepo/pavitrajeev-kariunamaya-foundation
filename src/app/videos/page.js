@@ -3,7 +3,7 @@ import { PageHero } from '@/components/public/PageHero';
 import { VideoGalleryGrid } from '@/components/public/VideoGalleryGrid';
 import { getPublishedCategories, getPublishedMedia, getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Videos',

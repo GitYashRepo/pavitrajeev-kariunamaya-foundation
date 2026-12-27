@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { requireAdmin } from '@/lib/auth';
 import { ensureBaseConfig } from '@/lib/siteData';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import SiteContent from '@/models/SiteContent';
 
 export const dynamic = 'force-dynamic';
@@ -63,6 +64,7 @@ export async function PUT(request) {
       summary: `Updated website content sections: ${changedSections || 'general'}`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.CONTENT]);
     return NextResponse.json({ content: updated, ok: true });
   } catch (err) {
     console.error('PUT /api/admin/content error:', err);

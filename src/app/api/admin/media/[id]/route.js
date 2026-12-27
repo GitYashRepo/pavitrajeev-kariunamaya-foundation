@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { deleteFromStorage } from '@/lib/storage';
 import { mediaMetaUpdateSchema } from '@/lib/validation';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import MediaItem from '@/models/MediaItem';
 
 export async function PUT(request, context) {
@@ -44,6 +45,7 @@ export async function PUT(request, context) {
       summary: `Updated ${item.mediaType} "${item.title}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.MEDIA]);
     return NextResponse.json({ item });
   } catch (err) {
     console.error('PUT /api/admin/media/[id] error:', err);
@@ -83,6 +85,7 @@ export async function DELETE(request, context) {
       summary: `Deleted ${item.mediaType} "${item.title}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.MEDIA]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/admin/media/[id] error:', err);

@@ -3,7 +3,7 @@ import { PageHero } from '@/components/public/PageHero';
 import { PhotoGalleryGrid } from '@/components/public/PhotoGalleryGrid';
 import { getPublishedCategories, getPublishedMedia, getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Media Gallery',

@@ -7,7 +7,7 @@ import { WorkIcon } from '@/components/ui/WorkIcon';
 import { getPublishedMedia, getPublishedWorkPillars, getSiteContent } from '@/lib/siteData';
 import { getYouTubeEmbedUrl } from '@/lib/youtube';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Our Work',

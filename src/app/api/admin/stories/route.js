@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { rescueStorySchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import RescueStory from '@/models/RescueStory';
 
 export const dynamic = 'force-dynamic';
@@ -55,6 +56,7 @@ export async function POST(request) {
       summary: `Created rescue story for "${story.dogName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.STORIES]);
     return NextResponse.json({ story }, { status: 201 });
   } catch (err) {
     console.error('POST /api/admin/stories error:', err);

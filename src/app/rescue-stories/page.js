@@ -5,7 +5,7 @@ import { PageHero } from '@/components/public/PageHero';
 import { StoryCard } from '@/components/public/StoryCard';
 import { getPublishedStories, getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Rescue Stories',

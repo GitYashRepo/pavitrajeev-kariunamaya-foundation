@@ -5,7 +5,7 @@ import { PageHero } from '@/components/public/PageHero';
 import { FadeUp } from '@/components/ui/MotionPrimitives';
 import { getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'About Us',

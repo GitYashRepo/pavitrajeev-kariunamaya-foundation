@@ -4,6 +4,7 @@ import { ensureBaseConfig } from '@/lib/siteData';
 import { workPillarSchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import WorkPillar from '@/models/WorkPillar';
 
 export const dynamic = 'force-dynamic';
@@ -51,6 +52,7 @@ export async function POST(request) {
       summary: `Created work pillar "${pillar.title}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.WORK]);
     return NextResponse.json({ pillar }, { status: 201 });
   } catch (err) {
     console.error('POST /api/admin/work error:', err);

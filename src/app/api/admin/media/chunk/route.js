@@ -14,6 +14,7 @@ import {
   validateMediaFile,
 } from '@/lib/storage';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import MediaItem from '@/models/MediaItem';
 
 export const dynamic = 'force-dynamic';
@@ -156,6 +157,7 @@ export async function POST(request) {
         summary: `Uploaded video "${item.title}" via chunked upload`,
       });
 
+      invalidatePublicCache([CACHE_TAGS.MEDIA]);
       return NextResponse.json({ item }, { status: 201 });
     }
 

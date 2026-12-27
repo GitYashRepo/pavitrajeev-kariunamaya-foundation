@@ -2,7 +2,7 @@ import { PublicShell } from '@/components/layout/PublicShell';
 import { PageHero } from '@/components/public/PageHero';
 import { getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Terms & Conditions',

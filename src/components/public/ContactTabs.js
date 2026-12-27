@@ -1,11 +1,21 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useSearchParams } from 'next/navigation';
 import { Ambulance, Mail } from 'lucide-react';
 import { EnquiryForm } from '@/components/public/EnquiryForm';
 
 export function ContactTabs({ initialTab = 'contact' }) {
-  const [tab, setTab] = useState(initialTab === 'rescue' ? 'rescue' : 'contact');
+  const searchParams = useSearchParams();
+  const queryTab = searchParams.get('tab');
+  const [tab, setTab] = useState(
+    queryTab === 'rescue' || initialTab === 'rescue' ? 'rescue' : 'contact'
+  );
+
+  useEffect(() => {
+    if (queryTab === 'rescue') setTab('rescue');
+    else if (queryTab === 'contact') setTab('contact');
+  }, [queryTab]);
 
   return (
     <div className="rounded-[2rem] border border-cream-400 bg-cream-50 p-7 shadow-editorial sm:p-10">
