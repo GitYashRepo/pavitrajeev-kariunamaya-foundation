@@ -7,7 +7,7 @@ import { getSiteContent, getStoryBySlug } from '@/lib/siteData';
 import { formatDate } from '@/lib/constants';
 import { getYouTubeEmbedUrl } from '@/lib/youtube';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;

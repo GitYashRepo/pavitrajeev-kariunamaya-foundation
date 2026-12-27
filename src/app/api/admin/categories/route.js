@@ -4,6 +4,7 @@ import { ensureBaseConfig } from '@/lib/siteData';
 import { categorySchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import GalleryCategory from '@/models/GalleryCategory';
 
 export const dynamic = 'force-dynamic';
@@ -53,6 +54,7 @@ export async function POST(request) {
       summary: `Created gallery category "${category.name}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.CATEGORIES]);
     return NextResponse.json({ category }, { status: 201 });
   } catch (err) {
     console.error('POST /api/admin/categories error:', err);

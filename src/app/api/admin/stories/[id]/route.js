@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { rescueStorySchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import RescueStory from '@/models/RescueStory';
 
 export async function GET(request, context) {
@@ -62,6 +63,7 @@ export async function PUT(request, context) {
       summary: `Updated rescue story for "${story.dogName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.STORIES]);
     return NextResponse.json({ story });
   } catch (err) {
     console.error('PUT /api/admin/stories/[id] error:', err);
@@ -91,6 +93,7 @@ export async function DELETE(request, context) {
       summary: `Deleted rescue story for "${deleted.dogName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.STORIES]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/admin/stories/[id] error:', err);

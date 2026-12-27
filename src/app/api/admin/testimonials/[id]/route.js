@@ -3,6 +3,7 @@ import { connectDB, isValidObjectId } from '@/lib/db';
 import { requireAdmin } from '@/lib/auth';
 import { testimonialSchema } from '@/lib/validation';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import Testimonial from '@/models/Testimonial';
 
 export async function PUT(request, context) {
@@ -35,6 +36,7 @@ export async function PUT(request, context) {
       summary: `Updated testimonial from "${testimonial.authorName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.TESTIMONIALS]);
     return NextResponse.json({ testimonial });
   } catch (err) {
     console.error('PUT /api/admin/testimonials/[id] error:', err);
@@ -64,6 +66,7 @@ export async function DELETE(request, context) {
       summary: `Deleted testimonial from "${deleted.authorName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.TESTIMONIALS]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/admin/testimonials/[id] error:', err);

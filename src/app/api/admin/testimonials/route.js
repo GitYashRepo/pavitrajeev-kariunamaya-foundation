@@ -3,6 +3,7 @@ import { connectDB } from '@/lib/db';
 import { requireAdmin } from '@/lib/auth';
 import { testimonialSchema } from '@/lib/validation';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import Testimonial from '@/models/Testimonial';
 
 export const dynamic = 'force-dynamic';
@@ -46,6 +47,7 @@ export async function POST(request) {
       summary: `Added testimonial from "${testimonial.authorName}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.TESTIMONIALS]);
     return NextResponse.json({ testimonial }, { status: 201 });
   } catch (err) {
     console.error('POST /api/admin/testimonials error:', err);

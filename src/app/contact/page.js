@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { Clock, Mail, MapPin, Phone } from 'lucide-react';
 import { PublicShell } from '@/components/layout/PublicShell';
 import { PageHero } from '@/components/public/PageHero';
@@ -5,7 +6,7 @@ import { ContactTabs } from '@/components/public/ContactTabs';
 import { FadeUp } from '@/components/ui/MotionPrimitives';
 import { getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Contact Us',
@@ -13,10 +14,9 @@ export const metadata = {
     'Contact Pavitra Jeev Karunamaya Foundation or submit an emergency stray animal rescue request.',
 };
 
-export default async function ContactPage({ searchParams }) {
-  const [siteContent, sp] = await Promise.all([getSiteContent(), searchParams]);
+export default async function ContactPage() {
+  const siteContent = await getSiteContent();
   const contact = siteContent?.contact || {};
-  const initialTab = sp?.tab === 'rescue' ? 'rescue' : 'contact';
 
   return (
     <PublicShell siteContent={siteContent}>
@@ -106,7 +106,9 @@ export default async function ContactPage({ searchParams }) {
           </FadeUp>
 
           <FadeUp delay={0.1} className="lg:col-span-7">
-            <ContactTabs initialTab={initialTab} />
+            <Suspense fallback={<div className="h-96 rounded-[2rem] border border-cream-400 bg-cream-50 animate-pulse" />}>
+              <ContactTabs />
+            </Suspense>
           </FadeUp>
         </div>
       </section>

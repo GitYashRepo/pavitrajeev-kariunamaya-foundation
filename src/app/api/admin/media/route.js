@@ -9,6 +9,7 @@ import {
 import { extractYouTubeId, getYouTubeThumbnailUrl, getYouTubeWatchUrl } from '@/lib/youtube';
 import { youtubeMediaSchema } from '@/lib/validation';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import MediaItem from '@/models/MediaItem';
 
 export const dynamic = 'force-dynamic';
@@ -94,6 +95,7 @@ export async function POST(request) {
           summary: `Added YouTube video "${item.title}"`,
         });
 
+        invalidatePublicCache([CACHE_TAGS.MEDIA]);
         return NextResponse.json({ item }, { status: 201 });
       }
 
@@ -130,6 +132,7 @@ export async function POST(request) {
           summary: `Uploaded ${item.mediaType} "${item.title}" to Cloudinary`,
         });
 
+        invalidatePublicCache([CACHE_TAGS.MEDIA]);
         return NextResponse.json({ item }, { status: 201 });
       }
 
@@ -245,6 +248,7 @@ export async function POST(request) {
       summary: `Uploaded ${mediaType} "${item.title}" (${item.storageProvider})`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.MEDIA]);
     return NextResponse.json({ item }, { status: 201 });
   } catch (err) {
     console.error('POST /api/admin/media error:', err);

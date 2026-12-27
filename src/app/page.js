@@ -2,7 +2,7 @@ import { PublicShell } from '@/components/layout/PublicShell';
 import { HomeClient } from '@/components/public/HomeClient';
 import { getHomePageData } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export default async function HomePage() {
   const data = await getHomePageData();

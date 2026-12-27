@@ -4,6 +4,7 @@ import { requireAdmin } from '@/lib/auth';
 import { workPillarSchema } from '@/lib/validation';
 import { slugify } from '@/lib/constants';
 import { logActivity } from '@/lib/activity';
+import { CACHE_TAGS, invalidatePublicCache } from '@/lib/cache';
 import WorkPillar from '@/models/WorkPillar';
 
 export async function PUT(request, context) {
@@ -42,6 +43,7 @@ export async function PUT(request, context) {
       summary: `Updated work pillar "${pillar.title}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.WORK]);
     return NextResponse.json({ pillar });
   } catch (err) {
     console.error('PUT /api/admin/work/[id] error:', err);
@@ -73,6 +75,7 @@ export async function DELETE(request, context) {
       summary: `Deleted work pillar "${deleted.title}"`,
     });
 
+    invalidatePublicCache([CACHE_TAGS.WORK]);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error('DELETE /api/admin/work/[id] error:', err);

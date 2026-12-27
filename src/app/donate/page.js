@@ -3,7 +3,7 @@ import { PageHero } from '@/components/public/PageHero';
 import { DonateClient } from '@/components/public/DonateClient';
 import { getSiteContent } from '@/lib/siteData';
 
-export const dynamic = 'force-dynamic';
+export const revalidate = 120;
 
 export const metadata = {
   title: 'Donate / Support Us',
