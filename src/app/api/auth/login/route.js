@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
+import { connectDB, getMongoErrorHint } from '@/lib/db';
 import { setSessionCookie, signSessionToken, verifyPassword } from '@/lib/auth';
 import { loginSchema } from '@/lib/validation';
 import AdminUser from '@/models/AdminUser';
@@ -81,7 +81,10 @@ export async function POST(request) {
     const response = NextResponse.json({ user: sessionPayload });
     return setSessionCookie(response, token);
   } catch (err) {
-    console.error('Login error:', err);
-    return NextResponse.json({ error: 'Unable to sign in right now. Check database connection.' }, { status: 500 });
+    console.error('Login error:', err?.name, err?.code, err?.message);
+    const error = String(err?.message || '').includes('JWT_SECRET')
+      ? 'JWT_SECRET is missing or shorter than 16 characters in Vercel Environment Variables.'
+      : getMongoErrorHint(err);
+    return NextResponse.json({ error }, { status: 500 });
   }
 }

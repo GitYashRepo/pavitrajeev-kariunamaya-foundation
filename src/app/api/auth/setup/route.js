@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
+import { connectDB, getMongoErrorHint } from '@/lib/db';
 import { hashPassword, setSessionCookie, signSessionToken } from '@/lib/auth';
 import { setupAdminSchema } from '@/lib/validation';
 import AdminUser from '@/models/AdminUser';
@@ -63,7 +63,10 @@ export async function POST(request) {
     const response = NextResponse.json({ user: sessionPayload }, { status: 201 });
     return setSessionCookie(response, token);
   } catch (err) {
-    console.error('Setup admin error:', err);
-    return NextResponse.json({ error: 'Failed to create administrator account.' }, { status: 500 });
+    console.error('Setup admin error:', err?.name, err?.code, err?.message);
+    const error = String(err?.message || '').includes('JWT_SECRET')
+      ? 'JWT_SECRET is missing or shorter than 16 characters in Vercel Environment Variables.'
+      : getMongoErrorHint(err);
+    return NextResponse.json({ error }, { status: 500 });
   }
 }
