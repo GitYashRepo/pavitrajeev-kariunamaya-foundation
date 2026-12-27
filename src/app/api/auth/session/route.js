@@ -1,7 +1,10 @@
 import { NextResponse } from 'next/server';
-import { connectDB } from '@/lib/db';
+import { connectDB, getMongoErrorHint } from '@/lib/db';
 import { getRequestSession } from '@/lib/auth';
 import AdminUser from '@/models/AdminUser';
+
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
 export async function GET(request) {
   try {
@@ -16,9 +19,14 @@ export async function GET(request) {
       setupRequiresKey: Boolean(process.env.ADMIN_SETUP_KEY),
     });
   } catch (err) {
-    console.error('Session check error:', err);
+    console.error('Session check error:', err?.name, err?.code, err?.message);
     return NextResponse.json(
-      { authenticated: false, user: null, needsSetup: false, dbError: 'Database connection unavailable.' },
+      {
+        authenticated: false,
+        user: null,
+        needsSetup: false,
+        dbError: getMongoErrorHint(err),
+      },
       { status: 500 }
     );
   }
