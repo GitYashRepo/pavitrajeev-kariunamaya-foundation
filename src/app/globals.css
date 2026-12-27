@@ -1,0 +1,112 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-fraunces: 'Fraunces', Georgia, 'Times New Roman', serif;
+    --font-jakarta: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: #FAF6F0;
+    color: #1C1F1D;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF6F0;
+    color: #1C1F1D;
+  }
+
+  ::selection {
+    background-color: #D97A40;
+    color: #FAF6F0;
+  }
+
+  :focus-visible {
+    outline: 2px solid #C96A32;
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .editorial-container {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-terracotta-600;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-forest-700 px-6 py-3 text-sm font-semibold text-cream-50 shadow-soft transition-all duration-300 hover:bg-forest-600 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-accent {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-terracotta-500 px-6 py-3 text-sm font-semibold text-cream-50 shadow-soft transition-all duration-300 hover:bg-terracotta-600 hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-forest-700/20 bg-cream-50/80 px-6 py-3 text-sm font-semibold text-forest-800 backdrop-blur transition-all duration-300 hover:border-forest-700/40 hover:bg-cream-200 disabled:opacity-60 disabled:cursor-not-allowed;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cream-50/40 bg-cream-50/10 px-6 py-3 text-sm font-semibold text-cream-50 backdrop-blur-md transition-all duration-300 hover:bg-cream-50/20 hover:border-cream-50/70;
+  }
+
+  .input-editorial {
+    @apply w-full rounded-2xl border border-charcoal-200/80 bg-cream-50 px-4 py-3 text-sm text-charcoal-800 placeholder:text-charcoal-400 transition-colors focus:border-forest-600 focus:bg-white focus:outline-none focus:ring-2 focus:ring-forest-600/15;
+  }
+
+  .label-editorial {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.12em] text-charcoal-600;
+  }
+
+  .card-editorial {
+    @apply rounded-3xl border border-cream-400/70 bg-cream-50 shadow-card transition-all duration-300;
+  }
+}
+
+.masonry-grid {
+  column-count: 1;
+  column-gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .masonry-grid {
+    column-count: 2;
+  }
+}
+
+@media (min-width: 1024px) {
+  .masonry-grid {
+    column-count: 3;
+  }
+}
+
+.masonry-item {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+/* Subtle warm paper texture overlay */
+.bg-paper-grain {
+  background-image: radial-gradient(rgba(31, 58, 46, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
