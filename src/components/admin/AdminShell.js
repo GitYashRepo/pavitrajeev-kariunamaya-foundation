@@ -121,7 +121,7 @@ export function AdminShell({ title, subtitle, actions, children }) {
               className={`flex items-center gap-3 rounded-2xl px-4 py-2.5 text-sm font-medium transition ${
                 active
                   ? 'bg-terracotta-500 text-cream-50 shadow-soft'
-                  : 'text-cream-200/80 hover:bg-cream-50/8 hover:text-cream-50'
+                  : 'text-cream-200/80 hover:bg-cream-50/10 hover:text-cream-50'
               }`}
             >
               <Icon className="h-4 w-4 shrink-0" />
@@ -135,7 +135,7 @@ export function AdminShell({ title, subtitle, actions, children }) {
         <Link
           href="/"
           target="_blank"
-          className="flex items-center justify-between rounded-2xl border border-cream-50/15 bg-cream-50/6 px-4 py-2.5 text-xs font-semibold text-cream-100 transition hover:bg-cream-50/12"
+          className="flex items-center justify-between rounded-2xl border border-cream-50/15 bg-cream-50/5 px-4 py-2.5 text-xs font-semibold text-cream-100 transition hover:bg-cream-50/10"
         >
           <span>View Public Website</span>
           <ExternalLink className="h-3.5 w-3.5" />

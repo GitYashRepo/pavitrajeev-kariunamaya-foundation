@@ -90,7 +90,7 @@ export function VideoGalleryGrid({ videos = [], categories = [], compact = false
                     />
                   )}
                   <div className="absolute inset-0 bg-gradient-to-t from-charcoal-900/60 via-transparent to-transparent" />
-                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream-50/92 text-forest-800 shadow-editorial transition-transform duration-300 group-hover:scale-110 group-hover:bg-terracotta-500 group-hover:text-cream-50">
+                  <span className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-cream-50/90 text-forest-800 shadow-editorial transition-transform duration-300 group-hover:scale-110 group-hover:bg-terracotta-500 group-hover:text-cream-50">
                     <Play className="ml-0.5 h-5 w-5 fill-current" />
                   </span>
                   {isYT && (
